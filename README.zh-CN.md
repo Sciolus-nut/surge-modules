@@ -13,7 +13,7 @@
 | --- | --- |
 | [duolingo-stay-web.sgmodule](duolingo-stay-web.sgmodule) | 自动关掉多邻国底部「转至应用继续学习」，把课留在网页里。按按钮结构识别（实心「打开 App」+ 次级「网页版」），不会误点 Continue / 开始 / Check。中文、英文及其他界面语言通用。只解密 `www.duolingo.com` / `www.duolingo.cn`，避免伤到官方 App。 |
 
-`duolingo-stay-web.js` 是注入脚本的可读源码。`.sgmodule` 目前用 Body Rewrite 内联进去，运行时不用再拉一次 JS。
+`duolingo-stay-web.js` 是 Surge `http-response` 脚本。模块用相对路径 `script-path` 引用，Surge 会从同一 jsDelivr 目录拉下来并缓存。不要用 Body Rewrite + `eval(atob(...))`：替换串按空格切分，Base64 里的 `+` 会被改掉，脚本等于没注入。
 
 ## 订阅（iOS Surge）
 
