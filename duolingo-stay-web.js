@@ -52,14 +52,20 @@ function pageScript() {
     return el;
   }
 
-  function bury(el) {
-    if (!el || el === document.body || el === document.documentElement || el.id === "overlays") return;
-    try { el.style.setProperty("display", "none", "important"); } catch (e) {}
+  function unlockRoot() {
     try {
+      var root = document.getElementById("root");
+      if (root) root.classList.remove("_15v93");
       document.body.style.removeProperty("overflow");
       document.documentElement.style.removeProperty("overflow");
       document.body.style.removeProperty("pointer-events");
-    } catch (e2) {}
+    } catch (e) {}
+  }
+
+  function bury(el) {
+    if (!el || el === document.body || el === document.documentElement || el.id === "overlays") return;
+    try { el.style.setProperty("display", "none", "important"); } catch (e) {}
+    unlockRoot();
   }
 
   function hitEscape() {
@@ -143,10 +149,33 @@ function pageScript() {
     return false;
   }
 
+  function dismissSheets() {
+    var nodes = document.querySelectorAll(".rs95t, ._19idO, #overlays > *");
+    var killed = false;
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var blob = txt(el);
+      if (!blob || blob.length > 800) continue;
+      if (!(PROMO.test(blob) || (WEB.test(blob) && APP_BTN.test(blob)))) continue;
+      var webBtn = null;
+      var btns = ctas(el);
+      for (var j = 0; j < btns.length; j++) {
+        if (WEB.test(txt(btns[j]))) { webBtn = btns[j]; break; }
+      }
+      tap(webBtn);
+      hitEscape();
+      bury(el);
+      killed = true;
+    }
+    if (killed) unlockRoot();
+    return killed;
+  }
+
   function sweep() {
-    if (dismissKnownDrawer()) return;
-    if (dismissFromWebLabel()) return;
-    dismissFromStructure();
+    if (dismissKnownDrawer()) { unlockRoot(); return; }
+    if (dismissSheets()) return;
+    if (dismissFromWebLabel()) { unlockRoot(); return; }
+    if (dismissFromStructure()) unlockRoot();
   }
 
   var timer = 0;

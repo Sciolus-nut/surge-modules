@@ -13,7 +13,7 @@ Personal [Surge](https://nssurge.com/) modules. Hosted here so iOS Surge can sub
 | --- | --- |
 | [duolingo-stay-web.sgmodule](duolingo-stay-web.sgmodule) | Auto-dismiss Duolingo's "continue in the app" overlay so the web lesson stays in the browser. Matches the bottom promo by structure (filled App CTA + web/browser secondary), not lesson buttons like Continue / Check. Works across UI languages. MITM only on `www.duolingo.com` / `www.duolingo.cn`. |
 
-`duolingo-stay-web.js` is a Surge `http-response` script. The module references it with a relative `script-path`; Surge downloads it next to the `.sgmodule` (jsDelivr) and caches it. Do not use Body Rewrite + `eval(atob(...))`: replacement is space-delimited and `+` in Base64 gets corrupted, so the inject never runs.
+`duolingo-stay-web.js` is a Surge `http-response` script. URL-installed modules must use an **absolute** `script-path` (jsDelivr). Relative paths resolve against the Surge **profile directory**, not the module URL — they never load. A Body Rewrite also injects `duolingo-stay-page.js` as a page `<script src>` (no spaces in the replacement token) so HTML rewrite still works if Script does not.
 
 ## Subscribe (iOS Surge)
 

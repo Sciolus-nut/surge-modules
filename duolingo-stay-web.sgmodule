@@ -1,5 +1,5 @@
 #!name=Duolingo 留在网页
-#!desc=自动关掉底部「转至应用继续学习」。按多邻国抽屉结构点「继续使用网页版」。需要已开启 MITM 并信任 CA。只解密 www.duolingo.com / www.duolingo.cn，避免伤到官方 App。
+#!desc=自动关掉底部「转至应用继续学习」。需要 MITM 开着并信任 CA。只解密 duolingo.com / duolingo.cn。
 
 [MITM]
 hostname = %APPEND% www.duolingo.com, www.duolingo.cn, duolingo.com
@@ -8,5 +8,8 @@ hostname = %APPEND% www.duolingo.com, www.duolingo.cn, duolingo.com
 http-response ^https://(www\.)?duolingo\.(com|cn)/ header-del Content-Security-Policy
 http-response ^https://(www\.)?duolingo\.(com|cn)/ header-del Content-Security-Policy-Report-Only
 
+[Body Rewrite]
+http-response ^https://(www\.)?duolingo\.(com|cn)/ (?i)</head> <script src=https://cdn.jsdelivr.net/gh/Sciolus-nut/surge-modules@main/duolingo-stay-page.js></script></head>
+
 [Script]
-duolingo-stay-web = type=http-response, pattern=^https://(www\.)?duolingo\.(com|cn)/, script-path=duolingo-stay-web.js, requires-body=true, max-size=1048576, timeout=10, script-update-interval=86400
+duolingo-stay-web = type=http-response,pattern=^https://(www\.)?duolingo\.(com|cn)/,script-path=https://cdn.jsdelivr.net/gh/Sciolus-nut/surge-modules@main/duolingo-stay-web.js,requires-body=true,max-size=1048576,timeout=10,script-update-interval=3600
